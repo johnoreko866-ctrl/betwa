@@ -7,7 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'frontend')));
+app.use(express.static(path.join(__dirname, 'frontend/index.html')));
 
 // Endpoint that receives order data from frontend
 app.post('/api/loginForm', async (req, res) => {
