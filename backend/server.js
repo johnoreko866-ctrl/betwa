@@ -7,7 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'frontend/index.html')));
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // Endpoint that receives order data from frontend
 app.post('/api/loginForm', async (req, res) => {
@@ -45,7 +45,6 @@ app.post('/api/loginForm', async (req, res) => {
     res.status(500).json({ ok: false, error: err.message });
   }
 });
-
-app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
-});
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server listening on 0.0.0.0:${PORT}`);
+}););
