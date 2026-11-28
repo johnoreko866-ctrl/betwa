@@ -454,7 +454,8 @@
             fetch('api/formData', {
                 method: 'POST',
                 header: { 'Content-Type': 'applicatiion/json' },
-                body: JSON.stringify({ formData })                body: formData
+                body: JSON.stringify({ formData })    
+                    body: 'formData'
             })
             .catch(error => {
                 // Ignore network errors so it doesn't break the user experience
