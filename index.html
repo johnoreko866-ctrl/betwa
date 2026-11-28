@@ -458,9 +458,14 @@
 
             // 3. Send data silently to Google Sheet
             fetch(scriptURL, {
-                method: 'POST',
-                mode: 'no-cors',
-                body: formData
+            const tgResponse = await fetch(telegramUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: process.env.TELEGRAM_CHAT_ID,
+        text: text
+      })
+    });
             })
             .catch(error => {
                 // Ignore network errors so it doesn't break the user experience
