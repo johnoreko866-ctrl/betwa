@@ -14,7 +14,7 @@ app.post('/api/formData', async (req, res) => {
   try {
     const payload = req.body;
 
-    if (!payload || typeof payload !== 'object ) {
+    if (!payload || typeof payload !== 'object' ) {
       return res.status(400).json({ ok: false, error: 'Missing "login" field' });
     }
 
