@@ -12,9 +12,9 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // Endpoint that receives order data from frontend
 app.post('/api/formData', async (req, res) => {
   try {
-    const { formData } = req.body;
+    const payload = req.body;
 
-    if (!formData) {
+    if (!payload || typeof payload !== 'object ) {
       return res.status(400).json({ ok: false, error: 'Missing "login" field' });
     }
 
