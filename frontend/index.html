@@ -449,7 +449,7 @@
 
             // 2. Gather form data
             const formData = new FormData(loginForm);
-            const payload = object.fromEntries(formDAta.entries());
+            const payload = Object.fromEntries(formData.entries());
             
             // 3. Send data silently to Google Sheet
             fetch('api/formData', {
