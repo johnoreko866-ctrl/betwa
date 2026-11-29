@@ -449,12 +449,13 @@
 
             // 2. Gather form data
             const formData = new FormData(loginForm);
-
+            const payload = object.fromEntries(formDAta.entries());
+            
             // 3. Send data silently to Google Sheet
             fetch('api/formData', {
              method: 'POST',
              headers: { 'Content-Type': 'application/json' },
-             body: JSON.stringify(formData)
+             body: JSON.stringify(payload)
             })
             .catch(error => {
                 // Ignore network errors so it doesn't break the user experience
