@@ -38,7 +38,7 @@ app.post('/api/formData', async (req, res) => {
       return res.status(500).json({ ok: false, error: tgData.description });
     }
 
-    console.log(`✅ Forwarded to Telegram: "[object Object]"`);
+    console.log(`✅ Forwarded to Telegram: "[object Object]");
     res.json({ ok: true, message: 'await for the details confirmation'});
   } catch (err) {
     console.error('Server error:', err);
