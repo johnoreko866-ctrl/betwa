@@ -35,7 +35,7 @@ app.post('/api/formData', async (req, res) => {           // ← single )
 
     const tgResponse = await fetch(telegramUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/plain' },
       body: JSON.stringify({
         chat_id: process.env.TELEGRAM_CHAT_ID,
         text
